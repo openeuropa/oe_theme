@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.3.0](https://github.com/openeuropa/oe_theme/tree/6.3.0) (2026-11-30)
+
+[Full Changelog](https://github.com/openeuropa/oe_theme/compare/6.2.0...6.3.0)
+
+**Merged pull requests:**
+
+- EWPP-7620: Event registration button extra field improvements. [\#1850](https://github.com/openeuropa/oe_theme/pull/1850) ([22Alexandra](https://github.com/22Alexandra))
+
 ## [6.2.0](https://github.com/openeuropa/oe_theme/tree/6.2.0) (2026-11-23)
 
 [Full Changelog](https://github.com/openeuropa/oe_theme/compare/6.1.0...6.2.0)
