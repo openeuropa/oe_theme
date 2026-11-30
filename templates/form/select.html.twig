@@ -73,7 +73,7 @@
 
 {# ECL prints the required text only for required elements, so add it to the label of multiple selects. #}
 {% if attributes.required is defined and attributes.multiple is not empty and label is not empty %}
-  {% set label %}{{ label }}<span class="ecl-form-label__required ecl-u-ml-3xs">{{ '(required)'|t }}</span>{% endset %}
+  {% set label %}{{ label }}<span class="ecl-form-label__required {{ ecl_component_library == 'eu' ? 'ecl-u-ml-2xs' : 'ecl-u-ml-3xs' }}">{{ '(required)'|t }}</span>{% endset %}
 {% endif %}
 
 {% include '@ecl-twig/form-group' with {

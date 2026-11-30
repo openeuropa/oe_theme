@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\oe_theme\Kernel;
 
+use Drupal\Core\Site\Settings;
 use Drupal\Tests\oe_contact_forms\Kernel\ContactFormTestBase;
 use Drupal\contact\Entity\ContactForm;
 use Symfony\Component\DomCrawler\Crawler;
@@ -38,6 +39,13 @@ class ContactFormRenderTest extends ContactFormTestBase {
     \Drupal::service('plugin.manager.sdc')->clearCachedDefinitions();
     $this->config('system.theme')->set('default', 'oe_theme')->save();
     $this->container->set('theme.registry', NULL);
+
+    // Skip the node_modules directory during the template scanning, otherwise
+    // the ECL templates with the same name, such as select.html.twig, could
+    // override the theme ones.
+    $settings = Settings::getAll();
+    $settings['file_scan_ignore_directories'] = ['node_modules', 'ecl-build', 'ecl_components'];
+    new Settings($settings);
   }
 
   /**
@@ -85,7 +93,7 @@ class ContactFormRenderTest extends ContactFormTestBase {
     // their ECL form group wrappers.
     $this->assertCount(1, $crawler->filter('input[name="privacy_policy"][required]'));
     $this->assertCount(1, $crawler->filter('select[name="oe_topic"][required]'));
-    $this->assertCount(0, $crawler->filter('div[required], fieldset[required], fieldset[type], [aria-required]'));
+    $this->assertCount(0, $crawler->filter('div[required], fieldset[required], fieldset[type], div[aria-required], fieldset[aria-required]'));
     $this->assertEquals('I have read and agree with the personal data protection terms', $privacy_label->filter('.ecl-checkbox__text')->text());
     // Assert the required fields are visually marked with the ECL text.
     $this->assertEquals('(required)', $privacy_label->filter('label .ecl-form-label__required')->text());

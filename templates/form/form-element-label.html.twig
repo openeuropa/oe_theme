@@ -18,7 +18,7 @@
   <label{{ attributes.addClass(classes) }}{{ title_display == 'invisible' ? ' hidden' }}>
     {{- title -}}
     {%- if required -%}
-      <span class="ecl-form-label__required ecl-u-ml-3xs">{{ '(required)'|t }}</span>
+      <span class="ecl-form-label__required {{ ecl_component_library == 'eu' ? 'ecl-u-ml-2xs' : 'ecl-u-ml-3xs' }}">{{ '(required)'|t }}</span>
     {%- endif -%}
   </label>
 {%- endif %}
