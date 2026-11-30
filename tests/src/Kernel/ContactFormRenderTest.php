@@ -79,8 +79,13 @@ class ContactFormRenderTest extends ContactFormTestBase {
 
     $actual = $crawler->filter('p.ecl-u-type-paragraph');
     $this->assertCount(1, $actual);
-    $privacy_label = $crawler->filter('fieldset.ecl-form-group[type="checkbox"][required="required"] div.ecl-checkbox--single');
+    $privacy_label = $crawler->filter('fieldset.ecl-form-group div.ecl-checkbox--single');
     $this->assertCount(1, $privacy_label);
+    // Assert the required attribute is set only on the form controls, not on
+    // their ECL form group wrappers.
+    $this->assertCount(1, $crawler->filter('input[name="privacy_policy"][required]'));
+    $this->assertCount(1, $crawler->filter('select[name="oe_topic"][required]'));
+    $this->assertCount(0, $crawler->filter('div[required], fieldset[required], fieldset[type], [aria-required]'));
     $this->assertEquals('I have read and agree with the personal data protection terms', $privacy_label->text());
     $privacy_link = $crawler->filter('.ecl-u-ml-2xs.ecl-link.ecl-link--default');
     $this->assertCount(1, $privacy_link);

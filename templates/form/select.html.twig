@@ -68,6 +68,9 @@
   {% endif %}
 {% endfor %}
 
+{# Do not mark multiple selects as required due to ECL hiding Drupal's select element. #}
+{% set _required = attributes.required is defined and attributes.multiple is empty %}
+
 {% include '@ecl-twig/form-group' with {
   label: label,
   hide_label: hide_label|default(false),
@@ -93,6 +96,7 @@
   extra_group_classes: 'ecl-u-mt-none',
   invalid: _invalid|default(false),
   disabled: _disabled|default(false),
+  required: _required,
   extra_classes: classes|default(''),
   extra_attributes: _group_extra_attributes,
   icon_path: ecl_icon_path,
