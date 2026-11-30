@@ -16,7 +16,7 @@
   ]
 %}
 
-<fieldset{{ attributes.addClass(classes) }}>
+<fieldset{{ attributes.removeAttribute('required').addClass(classes) }}>
   {%
     set legend_span_classes = [
       'fieldset-legend',

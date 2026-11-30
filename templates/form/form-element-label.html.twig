@@ -12,9 +12,13 @@
     title_display == 'after' ? 'option',
     title_display == 'invisible' ? 'visually-hidden',
     required ? 'js-form-required',
-    required ? 'form-required',
   ]
 %}
 {% if title is not empty or required -%}
-  <label{{ attributes.addClass(classes) }}{{ title_display == 'invisible' ? ' hidden' }}>{{ title }}</label>
+  <label{{ attributes.addClass(classes) }}{{ title_display == 'invisible' ? ' hidden' }}>
+    {{- title -}}
+    {%- if required -%}
+      <span class="ecl-form-label__required ecl-u-ml-3xs">{{ '(required)'|t }}</span>
+    {%- endif -%}
+  </label>
 {%- endif %}

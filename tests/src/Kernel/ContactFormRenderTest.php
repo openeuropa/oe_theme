@@ -86,7 +86,13 @@ class ContactFormRenderTest extends ContactFormTestBase {
     $this->assertCount(1, $crawler->filter('input[name="privacy_policy"][required]'));
     $this->assertCount(1, $crawler->filter('select[name="oe_topic"][required]'));
     $this->assertCount(0, $crawler->filter('div[required], fieldset[required], fieldset[type], [aria-required]'));
-    $this->assertEquals('I have read and agree with the personal data protection terms', $privacy_label->text());
+    $this->assertEquals('I have read and agree with the personal data protection terms', $privacy_label->filter('.ecl-checkbox__text')->text());
+    // Assert the required fields are visually marked with the ECL text.
+    $this->assertEquals('(required)', $privacy_label->filter('label .ecl-form-label__required')->text());
+    $this->assertEquals('(required)', $crawler->filter('label[for="edit-oe-topic"] > .ecl-form-label__required')->text());
+    $this->assertEquals('(required)', $crawler->filter('label[for="edit-subject-0-value"] > .ecl-form-label__required')->text());
+    $this->assertCount(0, $crawler->filter('label[for="edit-oe-telephone-0-value"] .ecl-form-label__required'));
+    $this->assertCount(0, $crawler->filter('.form-required'));
     $privacy_link = $crawler->filter('.ecl-u-ml-2xs.ecl-link.ecl-link--default');
     $this->assertCount(1, $privacy_link);
     $this->assertEquals('personal data protection terms', $privacy_link->text());
