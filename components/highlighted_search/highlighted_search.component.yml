@@ -15,18 +15,61 @@ props:
       type: ['string', 'null']
       title: 'Color mode'
       description: 'Name of the color mode.'
+    background_color:
+      type: ['string', 'null']
+      title: 'Background color'
+      description: "Background color of the component (can be 'dark' or 'light'). Defaults to 'dark'."
+    horizontal_alignment:
+      type: ['string', 'null']
+      title: 'Horizontal alignment'
+      description: "Horizontal alignment of the content (can be 'center' or 'left'). Defaults to 'center'."
+    full_width:
+      type: ['boolean', 'null']
+      title: 'Full width'
+      description: 'Extends the component to the whole viewport when used inside the grid. Defaults to false.'
+    search_fields:
+      type: ['array', 'null']
+      title: 'Search fields'
+      description: "List of fields of the search form, following the ECL Form group structure."
+      items:
+        type: object
+        required: ['input']
+        properties:
+          label:
+            type: ['string', 'null']
+            title: Label
+            description: 'Label of the field. Defaults to the placeholder of the input, visually hidden.'
+          hide_label:
+            type: ['boolean', 'null']
+            title: 'Hide label'
+            description: 'Hide the label visually, it is kept for screen readers. Defaults to false.'
+          helper_text:
+            type: ['string', 'null']
+            title: 'Helper text'
+            description: 'Helper text of the field.'
+          relative_width:
+            type: ['number', 'null']
+            title: 'Relative width'
+            description: 'Width of the field on desktop, relative to the other fields. Defaults to 1.'
+          input:
+            type: object
+            title: Input
+            description: "The form element, following the ECL Text input, Select or Datepicker structure."
     input_name:
       type: ['string', 'null']
       title: 'Input name'
-      description: 'The name attribute of the search field, used as query parameter when the form is submitted.'
+      description: "Deprecated and will be removed in 7.x, use 'search_fields' instead. The name attribute of the search field, used as query parameter when the form is submitted."
+      deprecated: true
     placeholder:
       type: ['string', 'null']
       title: Placeholder
-      description: 'Placeholder of the search field.'
+      description: "Deprecated and will be removed in 7.x, use 'search_fields' instead. Placeholder of the search field."
+      deprecated: true
     helper_text:
       type: ['string', 'null']
       title: 'Helper text'
-      description: 'Additional information about the search, displayed below the search field.'
+      description: "Deprecated and will be removed in 7.x, use 'search_fields' instead. Additional information about the search."
+      deprecated: true
     button_label:
       type: ['string', 'null']
       title: 'Button label'
