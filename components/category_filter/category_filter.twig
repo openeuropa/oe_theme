@@ -5,11 +5,34 @@
  */
 #}
 
+{% set _expand_all = {} %}
+{% if expand_all|default(false) %}
+  {% set _expand_all = {
+    label: 'Expand all'|t,
+    icon: {
+      name: 'plus-square',
+      family: 'phosphor',
+    },
+  } %}
+{% endif %}
+{% set _collapse_all = {} %}
+{% if collapse_all|default(false) %}
+  {% set _collapse_all = {
+    label: 'Collapse all'|t,
+    icon: {
+      name: 'minus-square',
+      family: 'phosphor',
+    },
+  } %}
+{% endif %}
+
 {% include '@ecl-twig/category-filter' with {
   label: label|default('Category filter'|t),
   color_mode: color_mode|default(''),
   name: name|default(''),
   items: items|default([]),
+  expand_all: _expand_all,
+  collapse_all: _collapse_all,
   extra_classes: extra_classes|default(''),
   extra_attributes: extra_attributes|default([]),
 } only %}

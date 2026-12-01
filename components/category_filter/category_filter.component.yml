@@ -19,6 +19,14 @@ props:
       type: ['array', 'null']
       title: Items
       description: "List of items with the structure: 'label' (string), 'path' (string), 'current' (boolean), 'extra_attributes' and a list of 'children' items with the same structure, nested at any depth."
+    expand_all:
+      type: ['boolean', 'null']
+      title: 'Expand all'
+      description: 'Whether to show the button used to expand all the items. Defaults to false.'
+    collapse_all:
+      type: ['boolean', 'null']
+      title: 'Collapse all'
+      description: 'Whether to show the button used to collapse all the items. Defaults to false.'
     extra_classes:
       type: ['string', 'null']
       title: 'Extra classes'
