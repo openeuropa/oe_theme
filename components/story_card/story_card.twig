@@ -31,6 +31,9 @@
     {% if item.sources is not empty and item.sources is iterable %}
       {% set _picture = _picture|merge({'sources': item.sources}) %}
     {% endif %}
+    {% if item.image_anchor is not empty %}
+      {% set _picture = _picture|merge({'image_anchor': item.image_anchor}) %}
+    {% endif %}
   {% endif %}
 
   {% set _items = _items|merge([{
