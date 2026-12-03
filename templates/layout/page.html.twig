@@ -42,14 +42,14 @@
 </header>
 {% endblock %}
 
-{% block page_header %}
-  {% if page.page_header %}
-    {{ page.page_header }}
-  {% endif %}
-{% endblock %}
-
 {% block content %}
 <main{{ main_attributes }}>
+  {% block page_header %}
+    {% if page.page_header %}
+      {{ page.page_header }}
+    {% endif %}
+  {% endblock %}
+
   <div class="ecl-container">
     <div class="ecl-row">
       <div class="ecl-col-s-12">
