@@ -4822,7 +4822,7 @@
       label: "Tag label"
   assertions:
     equals:
-      'a.ecl-tag': "Tag label"
+      'a.ecl-tag span.ecl-tag__label': "Tag label"
     count:
       'a.ecl-tag[href="http://example.com"]': 1
 - structure:
@@ -5256,13 +5256,17 @@
       'a.ecl-u-mr-xs.ecl-u-mb-s.ecl-tag.ecl-tag--removable[href="http://dg-trad.com"]': 1
       'a.ecl-u-mr-xs.ecl-u-mb-s.ecl-tag.ecl-tag--removable[href="http://health.com"]': 1
       'span.ecl-tag__icon': 2
-      'span.ecl-icon.ecl-icon--xs.ecl-tag__icon-close-filled': 2
+      'a.ecl-tag.ecl-tag--removable span.ecl-tag__icon span.ecl-icon.ecl-icon--xs.ecl-icon-phosphor--x[role="img"][title="Dismiss"]': 2
+      'div.ecl-tag.ecl-tag--removable span.ecl-tag__label': 1
+    equals:
+      'div.active-search-filters__name span': 'Source'
+      'a.ecl-tag.ecl-tag--removable[href="http://dg-trad.com"] span.ecl-tag__label': 'DG Trad'
+      'a.ecl-tag.ecl-tag--removable[href="http://health.com"] span.ecl-tag__label': 'Health, well-being &amp; Consumer protection'
+      'div.ecl-tag.ecl-tag--removable span.ecl-tag__label': 'No link'
     contains:
       'a.ecl-u-mr-xs.ecl-u-mb-s.ecl-tag.ecl-tag--removable[href="http://dg-trad.com"]': 'DG Trad'
       'a.ecl-u-mr-xs.ecl-u-mb-s.ecl-tag.ecl-tag--removable[href="http://health.com"]': 'Health, well-being &amp; Consumer protection'
       'div.ecl-u-mr-xs.ecl-u-mt-s.ecl-tag.ecl-tag--removable': 'No link'
-    equals:
-      'div.active-search-filters__name span': 'Source'
 - structure:
     '#type': 'component'
     '#component': 'oe_theme:list_with_illustration'
@@ -7411,7 +7415,9 @@
           url: "http://external.com"
   assertions:
     count:
-      'div.ecl-highlighted-search div.ecl-highlighted-search__content': 1
+      'div.ecl-highlighted-search.ecl-highlighted-search--dark > div.ecl-highlighted-search__content': 1
+      'div.ecl-highlighted-search.ecl-highlighted-search--full-width': 0
+      'div.ecl-highlighted-search.ecl-highlighted-search--hleft': 0
       'div.ecl-highlighted-search__title[id]': 1
       'div.ecl-highlighted-search__description.ecl-content-color': 1
       'form.ecl-highlighted-search__form[role="search"][aria-labelledby]': 1
@@ -7419,11 +7425,11 @@
       'form.ecl-highlighted-search__form[action]': 0
       'div.ecl-highlighted-search__form-content span.ecl-icon.ecl-icon--m.ecl-highlighted-search__form-icon.ecl-icon-phosphor--magnifying-glass': 1
       'div.ecl-form-group.ecl-highlighted-search__form-group label .ecl-form-label.ecl-form-label--hidden': 1
-      'input#ecl-highlighted-search-input.ecl-text-input.ecl-text-input--l.ecl-highlighted-search__form-input[type="search"][name="text"][placeholder="Enter a keyword"][aria-describedby]': 1
-      'div.ecl-highlighted-search__form-helper[id]': 1
-      'button.ecl-button.ecl-button--primary.ecl-button--m.ecl-button--highlight.ecl-highlighted-search__form-button[type="submit"]': 1
-      'div.ecl-highlighted-search__suggestion span.ecl-highlighted-search__suggestion-label[id]': 1
-      'ul.ecl-tag-set.ecl-highlighted-search__suggestion-list[aria-labelledby] li.ecl-tag-set__item': 3
+      'input#ecl-highlighted-search-input.ecl-text-input.ecl-text-input--l.ecl-highlighted-search__form-input[type="search"][name="text"][placeholder="Enter a keyword"][aria-describedby="ecl-highlighted-search-input-helper"]': 1
+      'div.ecl-form-group.ecl-highlighted-search__form-group div.ecl-help-block[id="ecl-highlighted-search-input-helper"]': 1
+      'button.ecl-button.ecl-button--primary.ecl-button--m.ecl-button--highlight-inverted.ecl-highlighted-search__form-button[type="submit"]': 1
+      'div.ecl-highlighted-search__suggestion span.ecl-highlighted-search__suggestion-label': 1
+      'ul.ecl-tag-set.ecl-highlighted-search__suggestion-list li.ecl-tag-set__item': 3
       'li.ecl-tag-set__item a.ecl-tag[href="/internal-page"]': 1
       'li.ecl-tag-set__item a.ecl-tag[href="/internal-page"] span.ecl-icon.wt-icon-phosphor--arrow-square-out': 0
       'li.ecl-tag-set__item:nth-child(2) a.ecl-tag[href=""]': 1
@@ -7432,11 +7438,11 @@
     equals:
       'div.ecl-highlighted-search__title': "Search title"
       'div.ecl-highlighted-search__description': "Search description"
-      'div.ecl-highlighted-search__form-helper': "Helper text"
+      'div.ecl-highlighted-search__form-group div.ecl-help-block': "Helper text"
       'span.ecl-highlighted-search__suggestion-label': "Popular searches:"
       'button.ecl-highlighted-search__form-button': "Search now"
-      'li.ecl-tag-set__item a.ecl-tag[href="/internal-page"]': "First suggestion"
-      'li.ecl-tag-set__item:nth-child(2) a.ecl-tag': "Suggestion without url"
+      'li.ecl-tag-set__item a.ecl-tag[href="/internal-page"] span.ecl-tag__label': "First suggestion"
+      'li.ecl-tag-set__item:nth-child(2) a.ecl-tag span.ecl-tag__label': "Suggestion without url"
 - structure:
     '#type': component
     '#component': 'oe_theme:highlighted_search'
@@ -7469,6 +7475,100 @@
     equals:
       'label .ecl-form-label.ecl-form-label--hidden': "Search"
       'button.ecl-highlighted-search__form-button': "Search"
+- structure:
+    '#type': component
+    '#component': 'oe_theme:highlighted_search'
+    '#props':
+      title: "Search title"
+      background_color: "light"
+      horizontal_alignment: "left"
+      full_width: true
+      input_name: "deprecated_input"
+      placeholder: "Deprecated placeholder"
+      helper_text: "Deprecated helper text"
+      search_fields:
+        - label: "Keyword"
+          hide_label: true
+          helper_text: "Keyword helper text"
+          relative_width: 2
+          input:
+            id: "search-keyword"
+            input_type: "text"
+            name: "text"
+            placeholder: "Enter a keyword"
+        - label: "Location"
+          helper_text: "Location helper text"
+          input:
+            id: "search-location"
+            input_type: "select"
+            name: "location"
+            options:
+              - value: ""
+                label: "Any location"
+              - value: "brussels"
+                label: "Brussels"
+                selected: true
+        - label: "Field without input"
+          input: []
+  assertions:
+    count:
+      'div.ecl-highlighted-search.ecl-highlighted-search--light.ecl-highlighted-search--hleft.ecl-highlighted-search--full-width > div.ecl-container > div.ecl-highlighted-search__content': 1
+      'div.ecl-highlighted-search__fields[style="--ecl-highlighted-search-columns: minmax(0, 2fr) minmax(0, 1fr)"]': 1
+      'div.ecl-highlighted-search__field': 2
+      'div.ecl-highlighted-search__field--text span.ecl-highlighted-search__form-icon.ecl-icon-phosphor--magnifying-glass': 1
+      'div.ecl-highlighted-search__field--text label[for="search-keyword"] .ecl-form-label.ecl-form-label--hidden': 1
+      'div.ecl-highlighted-search__field--text input#search-keyword.ecl-text-input.ecl-highlighted-search__form-input[type="search"][name="text"][placeholder="Enter a keyword"][aria-describedby="search-keyword-helper"]': 1
+      'div.ecl-highlighted-search__field--select .ecl-highlighted-search__form-icon': 0
+      'div.ecl-highlighted-search__field--select label[for="search-location"] .ecl-form-label': 1
+      'div.ecl-highlighted-search__field--select .ecl-form-label--hidden': 0
+      'div.ecl-highlighted-search__field--select select#search-location.ecl-select.ecl-highlighted-search__form-select[name="location"][aria-describedby="search-location-helper"]': 1
+      'select#search-location option': 2
+      'select#search-location option[value="brussels"][selected]': 1
+      'input[name="deprecated_input"]': 0
+      'input[placeholder="Deprecated placeholder"]': 0
+      'div.ecl-help-block': 2
+      'button.ecl-button--primary.ecl-button--highlight.ecl-highlighted-search__form-button[type="submit"]': 1
+    equals:
+      'div.ecl-highlighted-search__field--text .ecl-form-label': "Keyword"
+      'div#search-keyword-helper': "Keyword helper text"
+      'div.ecl-highlighted-search__field--select .ecl-form-label': "Location"
+      'div#search-location-helper': "Location helper text"
+      'select#search-location option[value="brussels"]': "Brussels"
+- structure:
+    '#type': component
+    '#component': 'oe_theme:highlighted_search'
+    '#props':
+      title: "Search title"
+      search_fields:
+        - hide_label: false
+          input:
+            id: "search-no-label"
+            input_type: "text"
+            name: "text"
+            placeholder: "Enter a keyword"
+        - label: ""
+          input:
+            id: "search-empty-label"
+            input_type: "text"
+            name: "location"
+            placeholder: "Enter a location"
+        - label: null
+          input:
+            id: "search-null-label"
+            input_type: "text"
+            name: "department"
+            placeholder: "Enter a department"
+  assertions:
+    count:
+      'div.ecl-highlighted-search__field': 3
+      'span.ecl-form-label.ecl-form-label--hidden': 3
+      'input#search-no-label[name="text"][placeholder="Enter a keyword"]': 1
+      'input#search-empty-label[name="location"][placeholder="Enter a location"]': 1
+      'input#search-null-label[name="department"][placeholder="Enter a department"]': 1
+    equals:
+      'label[for="search-no-label"] .ecl-form-label': "Enter a keyword"
+      'label[for="search-empty-label"] .ecl-form-label': "Enter a location"
+      'label[for="search-null-label"] .ecl-form-label': "Enter a department"
 - structure:
     '#type': 'component'
     '#component': 'oe_theme:story_card'
