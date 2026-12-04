@@ -15,11 +15,28 @@
 {% if language_code|render is not empty %}
   {% set _lang = language_code|to_internal_language_id %}
 {% endif %}
+{% set _sources = [] %}
+{% for source in sources %}
+  {% if source.path is not empty %}
+    {% set _sources = _sources|merge([{
+      link: {
+        label: source.label|default(''),
+        path: source.path,
+        external: source.external|default(false),
+      }
+    }]) %}
+  {% else %}
+    {% set _sources = _sources|merge([{ name: source.label|default('') }]) %}
+  {% endif %}
+{% endfor %}
+
 {% include '@ecl-twig/blockquote' with {
   'author': author,
   'citation': body,
   'lang': _lang|default('en'),
   'picture': _picture|default([]),
   'color_mode': color_mode|default(''),
+  'sources_label': sources_label|default(''),
+  'sources': _sources,
   'extra_classes': extra_classes|default(''),
 } %}
