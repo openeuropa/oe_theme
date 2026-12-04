@@ -394,6 +394,10 @@ function _oe_theme_preprocess_input_label_wrapper(array &$variables): void {
     'name' => 'name',
     'value' => 'value',
     'disabled' => 'disabled',
+    'type' => 'type',
+    'required' => 'required',
+    'aria-required' => 'aria-required',
+    'aria-invalid' => 'aria-invalid',
   ];
   $extra_attributes = array_diff_key($extra_attributes, $predefined_attributes);
   foreach ($extra_attributes as $key => $value) {
@@ -2379,6 +2383,9 @@ function oe_theme_preprocess_select(&$variables) {
   // Unset the parameters that do not belong to the <div> element.
   unset($attributes['name']);
   unset($attributes['multiple']);
+  unset($attributes['required']);
+  unset($attributes['aria-required']);
+  unset($attributes['aria-invalid']);
 
   // Set the label here and let ECL decide how to focus input elements.
   // This will work both for select and multiselect form widgets.

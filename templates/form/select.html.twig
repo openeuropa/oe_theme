@@ -68,6 +68,14 @@
   {% endif %}
 {% endfor %}
 
+{# Do not mark multiple selects as required due to ECL hiding Drupal's select element. #}
+{% set _required = attributes.required is defined and attributes.multiple is empty %}
+
+{# ECL prints the required text only for required elements, so add it to the label of multiple selects. #}
+{% if attributes.required is defined and attributes.multiple is not empty and label is not empty %}
+  {% set label %}{{ label }}<span class="ecl-form-label__required {{ ecl_component_library == 'eu' ? 'ecl-u-ml-2xs' : 'ecl-u-ml-3xs' }}">{{ '(required)'|t }}</span>{% endset %}
+{% endif %}
+
 {% include '@ecl-twig/form-group' with {
   label: label,
   hide_label: hide_label|default(false),
@@ -93,6 +101,8 @@
   extra_group_classes: 'ecl-u-mt-none',
   invalid: _invalid|default(false),
   disabled: _disabled|default(false),
+  required: _required,
+  required_text: hide_label ? '' : '(required)'|t,
   extra_classes: classes|default(''),
   extra_attributes: _group_extra_attributes,
   icon_path: ecl_icon_path,
