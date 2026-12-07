@@ -362,10 +362,9 @@ class ContentEventRenderTest extends ContentRenderTestBase {
     ];
     $field_list_assert->assertPattern($field_list_expected_values, $practical_list_content->getOuterHtml());
 
-    // Assert "Online type", "Online link", "Online time" fields.
+    // Assert "Online link", "Online time" fields.
     $online_start_date = (clone $static_time)->modify('+ 1 months');
     $online_end_date = (clone $static_time)->modify('+ 2 months');
-    $node->set('oe_event_online_type', 'facebook');
     $node->set('oe_event_online_link', [
       'uri' => 'http://www.example.com/online_link',
       'title' => 'Link to online event',
@@ -411,10 +410,6 @@ class ContentEventRenderTest extends ContentRenderTestBase {
       'size' => 'm',
     ];
     $icons_text_assert->assertPattern($icons_text_expected_values, $details_list_content->getOuterHtml());
-
-    // Assert changing type of "Online type".
-    $node->set('oe_event_online_type', 'livestream')->save();
-    $this->drupalGet($node->toUrl());
 
     // Assert "Event website" field.
     $node->set('oe_event_website', [
@@ -1071,7 +1066,6 @@ class ContentEventRenderTest extends ContentRenderTestBase {
       'value' => NULL,
       'end_value' => NULL,
     ]);
-    $node->set('oe_event_online_type', '');
     $node->set('oe_event_online_link', ['uri' => '', 'title' => '']);
     $node->set('oe_event_online_description', '')->save();
     // Update event status to "As planned".

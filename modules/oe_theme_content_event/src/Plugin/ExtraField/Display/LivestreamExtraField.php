@@ -36,7 +36,7 @@ class LivestreamExtraField extends OnlineDescriptionExtraField {
     $event = EventNodeWrapper::getInstance($entity);
 
     // All the online fields have to be filled to show online information.
-    if (!$event->hasOnlineType() || !$event->hasOnlineLink() || !$event->hasOnlineDates()) {
+    if (!$event->hasOnlineLink() || !$event->hasOnlineDates()) {
       $this->isEmpty = TRUE;
       return $build;
     }

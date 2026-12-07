@@ -126,9 +126,9 @@ class StatusMessage extends DateAwareExtraFieldBase {
       return $build;
     }
 
-    // If we have an online type set, the livestream messages have priority
-    // over the "As planned" event messages.
-    if ($event->hasOnlineType()) {
+    // If we have a livestream, its messages have priority over the
+    // "As planned" event messages.
+    if ($event->hasOnlineLink() && $event->hasOnlineDates()) {
       $build['#variant'] = 'warning';
       $build['#icon'] = 'livestreaming';
 
