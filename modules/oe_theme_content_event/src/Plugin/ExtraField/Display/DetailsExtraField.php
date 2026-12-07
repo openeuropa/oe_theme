@@ -9,6 +9,7 @@ use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\oe_content_entity_venue\Entity\VenueInterface;
+use Drupal\oe_content_event\EventNodeWrapper;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -199,7 +200,7 @@ class DetailsExtraField extends EventExtraFieldBase {
   }
 
   /**
-   * Add event online type to event details.
+   * Add event livestream availability to event details.
    *
    * @param array $build
    *   Render array.
@@ -207,7 +208,8 @@ class DetailsExtraField extends EventExtraFieldBase {
    *   Content entity.
    */
   protected function addRenderableOnlineType(array &$build, ContentEntityInterface $entity): void {
-    if (!$entity->get('oe_event_online_type')->isEmpty()) {
+    $event = EventNodeWrapper::getInstance($entity);
+    if ($event->hasOnlineLink() && $event->hasOnlineDates()) {
       $build['#props']['items'][] = [
         'icon' => 'livestreaming',
         'text' => $this->t('Live streaming available'),

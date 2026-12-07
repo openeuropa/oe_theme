@@ -159,7 +159,6 @@ class InfoDisclosureExtraFieldTest extends WebDriverTestBase {
 
     // Set start datetime 10 minutes later.
     $start_date = (clone $static_time)->modify('+10 minutes');
-    $node->set('oe_event_online_type', 'livestream');
     $node->set('oe_event_online_link', [
       'uri' => 'http://www.example.com/online_link',
       'title' => 'Link to online event',
