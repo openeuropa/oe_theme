@@ -1,9 +1,42 @@
 {% include 'oe_theme:highlighted_search' with {
   title: 'Find your next role',
   description: 'Discover job opportunities in the EU institutions',
-  input_name: 'text',
-  placeholder: 'Enter a keyword',
-  helper_text: 'Enter the job you\'re looking for',
+  background_color: 'dark',
+  horizontal_alignment: 'center',
+  full_width: false,
+  search_fields: [
+    {
+      label: 'Keyword',
+      helper_text: 'Enter the job you\'re looking for',
+      relative_width: 2,
+      input: {
+        input_type: 'text',
+        name: 'text',
+        placeholder: 'Enter a keyword',
+      },
+    },
+    {
+      label: 'Location',
+      input: {
+        input_type: 'select',
+        name: 'location',
+        options: [
+          {
+            value: '',
+            label: 'Any location',
+          },
+          {
+            value: 'brussels',
+            label: 'Brussels',
+          },
+          {
+            value: 'luxembourg',
+            label: 'Luxembourg',
+          },
+        ],
+      },
+    },
+  ],
   button_label: 'Search',
   suggestion_label: 'Popular searches:',
   suggestions: [
