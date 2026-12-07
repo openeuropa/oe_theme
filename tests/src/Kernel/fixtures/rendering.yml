@@ -3619,13 +3619,19 @@
       author: "Quote author"
       language_code: "bg"
       color_mode: "blue-electric"
+      sources:
+        - label: 'Eurostat'
+          path: '/example'
   assertions:
     count:
       'figure.ecl-blockquote.ecl-color-mode--blue-electric': 1
       'img.ecl-blockquote__image': 0
+      'div.ecl-blockquote__sources': 1
+      'ul.ecl-blockquote__sources-list': 0
     equals:
       '.ecl-blockquote__author': "Quote author"
       '.ecl-blockquote__citation[lang="bg"]': "Quote text"
+      "div.ecl-blockquote__sources a.ecl-blockquote__source[href='/example']": "Eurostat"
 - structure:
     '#type': component
     '#component': 'oe_theme:blockquote'
@@ -3636,14 +3642,27 @@
       image:
         src: "http://via.placeholder.com/120x80"
         alt: "Alternative of image"
+      sources_label: "Sources:"
+      sources:
+        - label: 'Eurostat'
+          path: '/example'
+        - label: 'DG CNECT'
+          path: '/example'
+          external: true
   assertions:
     count:
       'figure.ecl-blockquote.ecl-color-mode--purple': 1
       'img.ecl-blockquote__image[src="http://via.placeholder.com/120x80"]': 1
       'img.ecl-blockquote__image[alt="Alternative of image"]': 1
+      'div.ecl-blockquote__sources': 1
+      'ul.ecl-blockquote__sources-list li.ecl-blockquote__sources-item': 2
+      "li.ecl-blockquote__sources-item:nth-child(2) a.ecl-blockquote__source[href='/example'] .ecl-icon-phosphor--arrow-square-out": 1
     equals:
       '.ecl-blockquote__author': "Quote author"
       '.ecl-blockquote__citation[lang="en"]': "Quote text"
+      '.ecl-blockquote__sources-label': "Sources:"
+      "li.ecl-blockquote__sources-item:nth-child(1) a.ecl-blockquote__source[href='/example']": "Eurostat"
+      "li.ecl-blockquote__sources-item:nth-child(2) a.ecl-blockquote__source[href='/example'] .ecl-link__label": "DG CNECT"
 - structure:
     '#type': component
     '#component': 'oe_theme:context_nav'
