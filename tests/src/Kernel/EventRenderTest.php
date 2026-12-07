@@ -215,7 +215,10 @@ class EventRenderTest extends ContentRenderTestBase {
     ])->save();
 
     // Set the online link and dates and assert the details are updated.
-    $node->set('oe_event_online_link', ['uri' => 'http://www.example.com/online_link']);
+    $node->set('oe_event_online_link', [
+      'uri' => 'http://www.example.com/online_link',
+      'title' => 'Online link',
+    ]);
     $node->set('oe_event_online_dates', [
       'value' => '2022-01-02T10:00:00',
       'end_value' => '2022-01-02T12:00:00',
