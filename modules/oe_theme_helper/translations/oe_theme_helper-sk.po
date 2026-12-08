@@ -665,3 +665,6 @@ msgstr "Správne"
 
 msgid "Incorrect"
 msgstr "Nesprávne"
+
+msgid "Venue capacity"
+msgstr "Kapacita miestnosti"

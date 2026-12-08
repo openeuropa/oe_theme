@@ -665,3 +665,6 @@ msgstr "Helyes"
 
 msgid "Incorrect"
 msgstr "Helytelen"
+
+msgid "Venue capacity"
+msgstr "Befogadóképesség"

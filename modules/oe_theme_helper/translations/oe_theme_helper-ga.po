@@ -665,3 +665,6 @@ msgstr "Ceart"
 
 msgid "Incorrect"
 msgstr "Mícheart"
+
+msgid "Venue capacity"
+msgstr "Toilleadh an ionaid"

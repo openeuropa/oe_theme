@@ -665,3 +665,6 @@ msgstr "Točno"
 
 msgid "Incorrect"
 msgstr "Netočno"
+
+msgid "Venue capacity"
+msgstr "Kapacitet dvorane"

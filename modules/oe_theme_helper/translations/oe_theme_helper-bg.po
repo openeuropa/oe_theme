@@ -665,3 +665,6 @@ msgstr "Вярно"
 
 msgid "Incorrect"
 msgstr "Невярно"
+
+msgid "Venue capacity"
+msgstr "Капацитет на мястото на провеждане"

@@ -665,3 +665,6 @@ msgstr "Tajba"
 
 msgid "Incorrect"
 msgstr "Żbaljata"
+
+msgid "Venue capacity"
+msgstr "Kemm jesa’ nies il-post"

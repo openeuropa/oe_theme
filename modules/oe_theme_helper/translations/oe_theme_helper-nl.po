@@ -665,3 +665,6 @@ msgstr "Juist"
 
 msgid "Incorrect"
 msgstr "Onjuist"
+
+msgid "Venue capacity"
+msgstr "Aantal plaatsen"

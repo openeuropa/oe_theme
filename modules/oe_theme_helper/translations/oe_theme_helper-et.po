@@ -665,3 +665,6 @@ msgstr "Õige"
 
 msgid "Incorrect"
 msgstr "Vale"
+
+msgid "Venue capacity"
+msgstr "Toimumiskoha mahutavus"
