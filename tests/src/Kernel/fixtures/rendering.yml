@@ -7595,6 +7595,7 @@
           title: 'Title two'
           description: 'Description two'
           image: 'http://placehold.it/600x401'
+          image_anchor: '20% 80%'
       extra_classes: 'extra-class'
       extra_attributes:
         - name: 'extra-attr'
@@ -7613,6 +7614,9 @@
       'div.ecl-story-card__image-wrapper source[srcset="http://placehold.it/1200x800"][media="(min-width: 996px)"]': 1
       div.ecl-story-card__image-wrapper img[src="http://placehold.it/600x400"][alt="Alt one"]: 1
       div.ecl-story-card__image-wrapper img[src="http://placehold.it/600x401"][alt=""]: 1
+      'picture.ecl-story-card__picture[data-picture-focal-point="20% 80%"][data-ecl-auto-init="Picture"]': 2
+      'picture.ecl-story-card__picture img[style="--ecl-image-anchor: 20% 80%"][src="http://placehold.it/600x401"]': 2
+      'picture.ecl-story-card__picture[data-picture-focal-point]': 2
       a.ecl-story-card__link.ecl-link--standalone[href="http://example.com/one"][link-attr="link-value"]: 2
       li.ecl-story-card__grid-item: 2
       li.ecl-story-card__grid-item--expanded: 1
