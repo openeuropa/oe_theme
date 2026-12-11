@@ -429,8 +429,8 @@ abstract class ContentRenderTestBase extends BrowserTestBase {
         'address_line1' => "Address $name",
         'postal_code' => '1001',
       ],
-      'oe_capacity' => "Capacity $name",
-      'oe_room' => "Room $name",
+      'oe_capacity' => '120',
+      'oe_room' => 'A301',
       'status' => $status,
       'uid' => 0,
     ]);

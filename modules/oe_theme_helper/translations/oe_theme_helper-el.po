@@ -665,3 +665,6 @@ msgstr "Σωστό"
 
 msgid "Incorrect"
 msgstr "Λάθος"
+
+msgid "Venue capacity"
+msgstr "Χωρητικότητα του χώρου διεξαγωγής"

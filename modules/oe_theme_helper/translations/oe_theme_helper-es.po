@@ -665,3 +665,6 @@ msgstr "Correcto"
 
 msgid "Incorrect"
 msgstr "Incorrecto"
+
+msgid "Venue capacity"
+msgstr "Aforo"

@@ -665,3 +665,6 @@ msgstr "Pravilno"
 
 msgid "Incorrect"
 msgstr "Napačno"
+
+msgid "Venue capacity"
+msgstr "Kapaciteta dvorane"

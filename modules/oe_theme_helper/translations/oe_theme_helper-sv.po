@@ -665,3 +665,6 @@ msgstr "Rätt"
 
 msgid "Incorrect"
 msgstr "Fel"
+
+msgid "Venue capacity"
+msgstr "Antal platser"

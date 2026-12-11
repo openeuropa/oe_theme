@@ -665,3 +665,6 @@ msgstr "Richtig"
 
 msgid "Incorrect"
 msgstr "Falsch"
+
+msgid "Venue capacity"
+msgstr "Raumkapazität"

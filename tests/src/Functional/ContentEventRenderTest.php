@@ -298,7 +298,7 @@ class ContentEventRenderTest extends ContentRenderTestBase {
       'items' => [
         [
           'label' => 'Where',
-          'body' => 'event_venue Address event_venue, 1001 <Brussels>, Belgium',
+          'body' => 'event_venue Address event_venue, A301, 1001 <Brussels>, Belgium Venue capacity: 120',
         ], [
           'label' => 'When',
           'body' => "Thursday 27 February 2020, 15:00 CET - Sunday 8 March 2020, 15:00 CET",
@@ -320,11 +320,21 @@ class ContentEventRenderTest extends ContentRenderTestBase {
     ];
     $icons_text_assert->assertPattern($icons_text_expected_values, $details_list_content->getOuterHtml());
 
+    // Assert the room is rendered after all the street address lines.
+    $address = $venue_entity->get('oe_address')->first()->getValue();
+    $venue_entity->set('oe_address', [
+      'address_line2' => 'Building B',
+      'address_line3' => '3rd floor',
+    ] + $address)->save();
+    $this->drupalGet($node->toUrl());
+    $field_list_expected_values['items'][0]['body'] = 'event_venue Address event_venue, Building B, 3rd floor, A301, 1001 <Brussels>, Belgium Venue capacity: 120';
+    $field_list_assert->assertPattern($field_list_expected_values, $practical_list_content->getOuterHtml());
+
     // Assert address in Venue using country only.
     $venue_entity->set('oe_address', ['country_code' => 'MX'])->save();
     $this->drupalGet($node->toUrl());
 
-    $field_list_expected_values['items'][0]['body'] = 'event_venue Mexico';
+    $field_list_expected_values['items'][0]['body'] = 'event_venue A301, Mexico Venue capacity: 120';
     $field_list_assert->assertPattern($field_list_expected_values, $practical_list_content->getOuterHtml());
 
     $icons_text_expected_values['items'][1]['text'] = 'Mexico';

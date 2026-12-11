@@ -665,3 +665,6 @@ msgstr "Teisingai"
 
 msgid "Incorrect"
 msgstr "Neteisingai"
+
+msgid "Venue capacity"
+msgstr "Vietų skaičius"

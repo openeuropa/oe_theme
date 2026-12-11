@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
 
 /**
  * Create the oe_venue 'full' view mode.
@@ -37,4 +38,18 @@ function oe_theme_content_entity_venue_post_update_00001(): void {
     $entity = $entity_storage->createFromStorageRecord($config);
     $entity->save();
   }
+}
+
+/**
+ * Render the venue room and capacity in the full view display.
+ */
+function oe_theme_content_entity_venue_post_update_00002(): void {
+  $storage = new FileStorage(\Drupal::service('extension.list.module')->getPath('oe_theme_content_entity_venue') . '/config/post_updates/00002_venue_info_extra_field');
+  $view_display_values = $storage->read('core.entity_view_display.oe_venue.oe_default.full');
+  $view_display_values['_core']['default_config_hash'] = Crypt::hashBase64(serialize($view_display_values));
+  /** @var \Drupal\Core\Config\Entity\ConfigEntityStorageInterface $entity_storage */
+  $entity_storage = \Drupal::entityTypeManager()->getStorage('entity_view_display');
+  $view_display = EntityViewDisplay::load($view_display_values['id']);
+  $view_display = $view_display ? $entity_storage->updateFromStorageRecord($view_display, $view_display_values) : $entity_storage->createFromStorageRecord($view_display_values);
+  $view_display->save();
 }
