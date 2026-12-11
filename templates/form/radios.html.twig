@@ -15,10 +15,16 @@
     invalid ? 'ecl-radio__group--invalid',
   ]
 %}
+{% if element['#required'] %}
+  {% set attributes = attributes.setAttribute('aria-required', 'true') %}
+{% endif %}
 <div{{ attributes.setAttribute("role", "radiogroup").addClass(classes) }}>
   {%- if _label is not empty %}
     <div class="ecl-form-label" id="{{ _label_id }}"{{ hide_label ? ' hidden'}}>
       {%- block label _label -%}
+      {%- if element['#required'] -%}
+        <span class="ecl-form-label__required {{ ecl_component_library == 'eu' ? 'ecl-u-ml-2xs' : 'ecl-u-ml-3xs' }}">{{ '(required)'|t }}</span>
+      {%- endif -%}
     </div>
   {% endif %}
   {{ children }}
