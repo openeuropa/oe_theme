@@ -214,8 +214,16 @@ class EventRenderTest extends ContentRenderTestBase {
       'address_line1' => 'The street',
     ])->save();
 
-    // Set the online type to be livestream and assert the details are updated.
-    $node->set('oe_event_online_type', 'livestream')->save();
+    // Set the online link and dates and assert the details are updated.
+    $node->set('oe_event_online_link', [
+      'uri' => 'http://www.example.com/online_link',
+      'title' => 'Online link',
+    ]);
+    $node->set('oe_event_online_dates', [
+      'value' => '2022-01-02T10:00:00',
+      'end_value' => '2022-01-02T12:00:00',
+      'timezone' => 'Europe/Brussels',
+    ])->save();
     $this->nodeViewBuilder->resetCache();
     $build = $this->nodeViewBuilder->view($node, 'teaser');
     $html = $this->renderRoot($build);

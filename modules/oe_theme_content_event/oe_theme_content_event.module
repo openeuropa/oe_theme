@@ -96,6 +96,8 @@ function oe_theme_content_event_node_view_alter(array &$build, EntityInterface $
   if ($build['#view_mode'] === 'full') {
     $label_overrides = [
       'oe_event_dates' => t('When'),
+      // @deprecated in oe_theme:6.4.0 and is removed from oe_theme:7.0.0, as
+      // the oe_event_online_type field is deprecated in oe_content:4.16.0.
       'oe_event_online_type' => t('Live stream'),
       'oe_event_languages' => t('Languages'),
       'oe_event_website' => t('Website'),
@@ -104,7 +106,7 @@ function oe_theme_content_event_node_view_alter(array &$build, EntityInterface $
     ];
 
     foreach ($label_overrides as $name => $label_override) {
-      if (!$entity->get($name)->isEmpty() && isset($build[$name]['#title'])) {
+      if (isset($build[$name]['#title']) && !$entity->get($name)->isEmpty()) {
         $build[$name]['#title'] = $label_override;
       }
     }

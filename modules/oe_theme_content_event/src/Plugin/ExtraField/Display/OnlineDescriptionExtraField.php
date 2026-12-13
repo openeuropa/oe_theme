@@ -28,7 +28,7 @@ class OnlineDescriptionExtraField extends OnlineDisplayExtraFieldBase {
     $build['#theme'] = 'oe_theme_content_event_online_description';
     $event = EventNodeWrapper::getInstance($entity);
 
-    if (!$event->hasOnlineType() || !$event->hasOnlineLink() || !$event->hasOnlineDates()) {
+    if (!$event->hasOnlineLink() || !$event->hasOnlineDates()) {
       // All online fields have to be filled to show online information.
       $this->isEmpty = TRUE;
       return $build;
