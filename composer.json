@@ -51,7 +51,7 @@
         "openeuropa/oe_media": "dev-master as 1.37.0",
         "openeuropa/oe_multilingual": "dev-master",
         "openeuropa/oe_paragraphs": "dev-master",
-        "openeuropa/oe_search": "2.x-dev",
+        "openeuropa/oe_search": "dev-EWPP-7730",
         "openeuropa/oe_testing_utils": "dev-main"
     },
     "scripts": {
