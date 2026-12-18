@@ -38,17 +38,17 @@
           return;
         }
 
-        let items_markup = Drupal.eclInPageNavigation.generateItems(container, function (id, text) {
+        let items = Drupal.eclInPageNavigation.generateItems(container, function (id, text) {
           return Drupal.theme('oe_theme_inpage_navigation_item', id, text);
         });
 
-        if (items_markup.length === 0) {
+        if (items.length === 0) {
           // When there are no items, execute the callback to handle the block.
           Drupal.eclInPageNavigation.handleEmptyInpageNavigation(nav);
           return;
         }
 
-        nav.querySelector('ul').innerHTML = items_markup;
+        nav.querySelector('ul').replaceChildren(...items);
 
         const instance = new ECL.InpageNavigation(nav);
         instance.init();
@@ -90,8 +90,8 @@
      * @param {string} text
      *   The text of the link.
      *
-     * @return {string}
-     *   The HTML of the item.
+     * @return {HTMLElement}
+     *   The item element.
      */
 
     /**
@@ -102,8 +102,8 @@
      * @param {ItemRenderCallback} item_cb
      *   The single item render callback.
      *
-     * @returns {string}
-     *   The HTML of the generated items.
+     * @returns {HTMLElement[]}
+     *   The generated item elements.
      */
     generateItems: function(container, item_cb) {
       Array.prototype.forEach.call(container.querySelectorAll(':scope [data-inpage-navigation-source-area]'), function (area) {
@@ -128,7 +128,7 @@
         });
       }
 
-      let items_markup = '';
+      let items = [];
       // Collect all the elements marked as source. Now the elements will be unique and ordered correctly.
       Array.prototype.forEach.call(container.querySelectorAll(':scope [data-inpage-navigation-source-element]'), function (element) {
         let title = element.textContent.trim();
@@ -152,10 +152,10 @@
         // Cleanup the markup from the helper attribute added above.
         element.removeAttribute('data-inpage-navigation-source-element');
 
-        items_markup += item_cb(element.getAttribute('id'), title);
+        items.push(item_cb(element.getAttribute('id'), title));
       });
 
-      return items_markup;
+      return items;
     },
 
     /**
@@ -234,10 +234,18 @@
    * @param {string} text
    *   The text of the link.
    *
-   * @return {string}
-   *   The HTML of the item.
+   * @return {HTMLElement}
+   *   The item element.
    */
   Drupal.theme.oe_theme_inpage_navigation_item = function (id, text) {
-    return '<li class="ecl-inpage-navigation__item"><a href="#' + id + '" class="ecl-link ecl-link--standalone ecl-inpage-navigation__link" data-ecl-inpage-navigation-link>' + text + '</a></li>';
+    const item = document.createElement('li');
+    item.classList.add('ecl-inpage-navigation__item');
+    const link = document.createElement('a');
+    link.setAttribute('href', '#' + id);
+    link.classList.add('ecl-link', 'ecl-link--standalone', 'ecl-inpage-navigation__link');
+    link.setAttribute('data-ecl-inpage-navigation-link', '');
+    link.textContent = text;
+    item.appendChild(link);
+    return item;
   }
 })(ECL, Drupal, jQuery);
