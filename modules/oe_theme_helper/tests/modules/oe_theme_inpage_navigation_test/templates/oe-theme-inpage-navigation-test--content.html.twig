@@ -57,5 +57,9 @@
     <h3 class="heading">Length</h3>
 
     <h3 class="heading">2022, a new year</h3>
+
+    {# Escaped markup in the heading text should not be rendered as HTML
+      in the navigation. #}
+    <h3 class="heading" id="escaped-markup">&lt;img src="x" onerror="window.inpageNavigationXss = true"&gt;</h3>
   </div>>
 </div>

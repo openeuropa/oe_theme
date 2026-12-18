@@ -71,7 +71,7 @@ class InPageNavigationLibraryTest extends WebDriverTestBase {
     // container.
     // CSS selector uses "descendent-or-self" as prefix, so we need to use
     // XPath to exclude the container from the selection.
-    $this->assertCount(11, $container->findAll('xpath', '//*[@id]'));
+    $this->assertCount(12, $container->findAll('xpath', '//*[@id]'));
 
     $inner = $container->find('xpath', '/div[@data-inpage-navigation-source-area="h3"]');
     // Since an element with ID "details" already exists in the page, the
@@ -149,9 +149,21 @@ class InPageNavigationLibraryTest extends WebDriverTestBase {
           'label' => '2022, a new year',
           'href' => '#ref-2022-a-new-year',
         ],
+        [
+          'label' => '<img src="x" onerror="window.inpageNavigationXss = true">',
+          'href' => '#escaped-markup',
+        ],
       ],
     ];
     $assert->assertPattern($expected, $navigation->getOuterHtml());
+
+    // Assert the markup in the heading text is rendered as text, not as HTML.
+    $assert_session->elementNotExists('css', 'img', $navigation);
+    $this->assertNull($this->getSession()->evaluateScript('window.inpageNavigationXss'));
+
+    // Assert the ID is escaped too.
+    $markup = $this->getSession()->evaluateScript("Drupal.theme('oe_theme_inpage_navigation_item', 'id\" onmouseover=\"alert(1)', '<b>text</b>').outerHTML");
+    $this->assertEquals('<li class="ecl-inpage-navigation__item"><a href="#id&quot; onmouseover=&quot;alert(1)" class="ecl-link ecl-link--standalone ecl-inpage-navigation__link" data-ecl-inpage-navigation-link="">&lt;b&gt;text&lt;/b&gt;</a></li>', $markup);
 
     $this->drupalGet('/oe-theme-inpage-navigation-test/no-entries');
     // Give time for the javascript code to remove the block from the page.
